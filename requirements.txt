@@ -1,0 +1,5 @@
+mcp>=1.26.0
+google-genai>=0.3.0
+notion-client>=2.2.1
+ddgs>=9.0.0
+python-dotenv>=1.2.2

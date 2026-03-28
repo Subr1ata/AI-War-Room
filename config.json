@@ -1,0 +1,85 @@
+{
+  "scheduler": {
+    "enabled": true,
+    "interval_minutes": 60,
+    "max_retries": 3,
+    "retry_delay_seconds": 300,
+    "log_level": "INFO"
+  },
+  "industries": {
+    "config_file": "industries.txt",
+    "briefs_per_industry": 3,
+    "delay_between_industries_seconds": 2
+  },
+  "search": {
+    "provider": "duckduckgo",
+    "max_results": 5,
+    "search_template": "{industry} market competitor trends news",
+    "context_max_chars": 2000
+  },
+  "ai": {
+    "model": "gemini-flash-lite-latest",
+    "temperature": 0.7,
+    "max_tokens": 64000,
+    "prompts": {
+      "brief_generation": "You are a competitive intelligence analyst. Based on the following real-time news context about {industry}, generate {brief_count} distinct intelligence briefs. Each brief should identify a specific threat, opportunity, or market movement. Focus on actionable insights that would be valuable for strategic planning. Return as JSON array with 'title' and 'summary' fields.",
+      "strategy_report": "You are a strategic analyst. Write a comprehensive 500-word strategy report based on this intelligence brief: Title: {title}, Summary: {summary}. Include strategic implications, recommended actions, and potential countermeasures. Format as a professional business intelligence report."
+    }
+  },
+  "notion": {
+    "auto_save_briefs": true,
+    "auto_process_approved": true,
+    "auto_save_reports": true,
+    "auto_mark_processed": true,
+    "batch_size": 10,
+    "databases": {
+      "intel_inbox": {
+        "status_field": "Status",
+        "statuses": {
+          "pending": "Pending",
+          "approved": "Approved", 
+          "processed": "Processed"
+        }
+      },
+      "strategy_war_room": {
+        "title_field": "Article Title"
+      }
+    }
+  },
+  "monitoring": {
+    "check_approved_frequency_seconds": 60,
+    "max_concurrent_reports": 3,
+    "report_generation_delay_seconds": 5
+  },
+  "notifications": {
+    "enabled": false,
+    "email": {
+      "smtp_server": "",
+      "smtp_port": 587,
+      "username": "",
+      "password": "",
+      "recipients": []
+    },
+    "webhook": {
+      "url": "",
+      "events": ["briefs_generated", "reports_created", "errors"]
+    }
+  },
+  "advanced": {
+    "rate_limiting": {
+      "enabled": true,
+      "requests_per_minute": 10,
+      "burst_size": 20
+    },
+    "caching": {
+      "enabled": true,
+      "cache_duration_hours": 1,
+      "cache_dir": "./cache"
+    },
+    "backup": {
+      "enabled": false,
+      "backup_interval_hours": 24,
+      "backup_dir": "./backups"
+    }
+  }
+}

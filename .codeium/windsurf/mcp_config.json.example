@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "agency-mcp": {
+      "command": "absolute_path_of_current_working_directory/venv/bin/python",
+      "args": [
+        "absolute_path_of_current_working_directory/main.py"
+      ],
+      "env": {
+        "GEMINI_API_KEY": "your_gemini_api_key_here"
+      }
+    }
+  }
+}
